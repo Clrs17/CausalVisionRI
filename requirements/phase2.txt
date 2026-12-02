@@ -36,3 +36,10 @@ loguru>=0.7
 # --- optional, only for the RITCF reconstruction comparison --------------
 # tcpyPI>=1.3              # potential-intensity ceiling in baseline_ships12.py
 requests>=2.31
+
+# --- optional geography rebuild for the 1.1.0 stratified release -----------
+# These are not needed to inspect the released tables or artwork.
+cartopy>=0.25             # 0.25.0 was used
+pyproj>=3.7               # 3.7.2 was used
+shapely>=2.1              # 2.1.2 was used
+Pillow>=10.4              # 10.4.0 was used

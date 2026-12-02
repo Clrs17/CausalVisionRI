@@ -32,7 +32,7 @@ The main test set contains 3,004 rows from 131 storms. Its RI rate is 7.39%. The
 
 Run commands from the repository root unless a document states otherwise. Paths of the form `data/...` become available after the two Zenodo packages are extracted there. [REPRODUCE.md](REPRODUCE.md) gives the exact setup steps.
 
-`POD` is the probability of detection. `POFD` is the probability of false detection and is labelled `FARate` in the comparison figures. `FARatio` equals `1 − precision`. These are distinct quantities and appear in separate columns.
+`POD` is the probability of detection. `POFD` is the probability of false detection and is labelled `FARate` in the comparison figures. `FARatio` equals `1 − precision`. These are distinct quantities and appear in separate columns. A dash marks a ratio whose denominator is zero; it is not a zero-valued score. SHIPS-12 uses the WRPS1 predictor set, reconstructed on the COHC feature table for the WRPS1 comparison. See `REVISION_1_1.md` for the stratified and case-analysis additions.
 
 The two ablation analyses use explicit sign conventions:
 

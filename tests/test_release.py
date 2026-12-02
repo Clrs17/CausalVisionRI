@@ -108,6 +108,20 @@ def test_headline_bss_recomputed():
     assert abs(bss_dev - 0.258973) < 1e-5, bss_dev
 
 
+def test_zero_denominator_metrics_are_undefined():
+    sys.path.insert(0, str(ROOT / "src"))
+    np = pytest.importorskip("numpy")
+    from wpac_warning.evaluate import classification_metrics
+
+    empty = classification_metrics([0.1, 0.2], [0, 0], 0.5)
+    assert empty["FARate"] == 0.0
+    for key in ("POD", "FARatio", "CSI", "precision"):
+        assert np.isnan(empty[key])
+    missed = classification_metrics([0.1, 0.2], [1, 0], 0.5)
+    assert missed["POD"] == 0.0 and missed["CSI"] == 0.0
+    assert np.isnan(missed["FARatio"]) and np.isnan(missed["precision"])
+
+
 @pytest.mark.skipif(not HAS_DATA, reason="data record not extracted")
 def test_frozen_predictions_are_bound_to_the_lock():
     """The lock tolerates exactly its own digest and its recorded predecessor."""

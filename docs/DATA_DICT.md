@@ -146,3 +146,23 @@ The second package contains the sample frame, pair tables, normalisation, manife
 | External LingBot checkpoints | The external checkpoint locations described in `KNOWN_ISSUES.md` |
 
 The released `frames_index.parquet`, `frame_availability.json`, `qc_manifest.json`, and `rekey_crosswalk.json` record the identity, time, and store provenance of the frames used by the analysis. Raw pixels and model weights are obtained through the routes above.
+
+## 9. Revision data: `record3_revision.zip`
+
+The 1.1.0 increment adds derived stratified and case-analysis products without changing the original panel, predictions, locks or fitted baselines.
+
+| Path | Contents |
+|---|---|
+| `data/analysis/population_review/row_geography.parquet` | Initial-time land, relief, phase and transition covariates used for stratification; future fields are evaluation metadata only |
+| `data/analysis/population_review/geography_manifest.json` | Geography provenance, counts, rules and source hashes, with release-relative paths |
+| `data/analysis/population_review/frozen_strata/` | Per-stratum metrics, paired BSS contrasts, annual class matrices, row sets and reproduction manifests |
+| `data/analysis/population_review/transition_case_rows.csv` | Frozen case probabilities, USA-wind states, intensity differences, geography and transition metadata |
+| `data/analysis/population_review/transition_case_figure_manifest.json` | Case selection, snapshot times, image orientation, color scale and source hashes |
+| `data/analysis/population_review/case_reference_audit.csv` | Per-case, per-model probabilities, original thresholds and detection outcomes for Surigae and Rai |
+| `data/analysis/sm_stratified.tex`, `stratified_main_table.tex`, `case_reference_audit.tex` | Generated LaTeX tables for the stratified and case analyses |
+| `data/analysis/figures_pub/fig_transition_cases.{pdf,png}` | Case TBB and prediction panels with unclipped USA-wind change |
+| `figures/fig2_architecture.{pdf,png}` | Updated architecture schematic |
+
+Undefined ratios are stored as missing values rather than zero. In particular, POD is undefined when `TP+FN=0`, FARatio and precision are undefined when `TP+FP=0`, F1 is undefined when `2TP+FP+FN=0`, and CSI is undefined when `TP+FP+FN=0`. `DV24_raw` is the unmodified USA-wind difference used for RI verification, not the clipped auxiliary regression target.
+
+Regenerate the tables with `scripts/05_eval/make_stratified_report.py`. Regenerating the case images additionally requires the quality-controlled satellite frame store, which is not redistributed. The update contains no article source.

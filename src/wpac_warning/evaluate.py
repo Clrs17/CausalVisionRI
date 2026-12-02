@@ -72,11 +72,11 @@ def classification_metrics(p, y, threshold: float) -> Dict[str, float]:
     tn = int(((pred == 0) & (y == 0)).sum())
     return {
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-        "POD": tp / max(tp + fn, 1),
-        "FARate": fp / max(fp + tn, 1),      # POFD
-        "FARatio": fp / max(tp + fp, 1),     # 1 - precision
-        "CSI": tp / max(tp + fp + fn, 1),
-        "precision": tp / max(tp + fp, 1),
+        "POD": tp / (tp + fn) if tp + fn else float("nan"),
+        "FARate": fp / (fp + tn) if fp + tn else float("nan"),  # POFD
+        "FARatio": fp / (tp + fp) if tp + fp else float("nan"),  # 1 - precision
+        "CSI": tp / (tp + fp + fn) if tp + fp + fn else float("nan"),
+        "precision": tp / (tp + fp) if tp + fp else float("nan"),
         "threshold": float(threshold),
     }
 

@@ -9,6 +9,8 @@ unzip /path/to/record1_core.zip
 unzip /path/to/record2_ritcf_recon.zip
 sha256sum -c DATA_MANIFEST_record1_core.sha256
 sha256sum -c DATA_MANIFEST_record2_ritcf_recon.sha256
+unzip /path/to/record3_revision.zip
+sha256sum -c DATA_MANIFEST_record3_revision.sha256
 ```
 
 After extraction you should see:

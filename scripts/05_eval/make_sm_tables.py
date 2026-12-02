@@ -1,17 +1,15 @@
-# [release] path normalization applied (build-machine absolute roots -> Path(__file__).resolve().parents[N]); see docs/KNOWN_ISSUES.md
 #!/usr/bin/env python
-"""Generate the supplementary tables S1-S9 as LaTeX (figure-publication style).
+"""Generate data/analysis/sm_tables.tex: Supplementary Tables S1-S9.
 
 Every number is read from a frozen artefact; nothing is trained and no new
 inference is performed.  The script also cross-checks the generated numbers
-against the values printed in docs/RESULTS.md and
+against the values printed in docs/RESULTS_HOLDOUT_MASKED_V1.md and
 docs/SHIPS12_BASELINE.md, and against internal invariants (row counts, CI
 bracketing, Holm-significance counts, Jaccard/label-agreement algebra), then
 prints a per-table row count plus every check.
 
-The output is a standalone LaTeX body: \\input it into whatever manuscript
-source you keep outside this repository; it needs \\usepackage{booktabs} and
-\\usepackage{longtable} in that document's preamble.
+The output file is meant to be \\input by paper/supplementary.tex; it needs
+\\usepackage{booktabs} and \\usepackage{longtable} in that document's preamble.
 
 Usage:
     python scripts/05_eval/make_sm_tables.py [--out PATH]
@@ -307,16 +305,13 @@ def build_s1() -> tuple[str, int]:
           ", ".join(null_ev) or "none")
 
     caption = (
-        "Ocean heat content provides the largest positive graph-adjusted effects on "
-        "24-h intensity change, and only three of the twenty contrasts have a bootstrap "
-        "confidence interval that crosses zero. Graph-adjusted effect estimates "
-        "for the ten environmental treatments on 24-h intensity change (DV24, kt) and "
-        "rapid intensification (RI, conditional log-odds) in the fit-period (2000--2017) "
-        f"panel (n~=~{count(max(n_obs))}), with a " + ATE_CI_LEVEL
-        + r"\% percentile bootstrap interval (200 storm-level resamples), "
-        "the E-value at the estimate and at the confidence limit nearest the null, the "
-        "bootstrap p-value, the number of the four refutation tests passed, and the "
-        "backdoor adjustment set implied by the locked DAG (``none'' = empty set)."
+        r"\textbf{Graph-adjusted effects of ten environmental treatments.} "
+        "Outcomes are 24-h intensity change (DV24, kt per SD) and RI (conditional "
+        "log-odds per SD), estimated on "
+        f"{count(max(n_obs))} fit-period records (2000--2017). Intervals are "
+        + ATE_CI_LEVEL + r"\% intervals from 200 storm-block bootstraps. The table also "
+        "reports E-values, bootstrap $p$-values, refutation counts and backdoor "
+        "adjustment sets. D200 is an association, not an identified total effect."
     )
     names = "; ".join(f"{esc(k)}, {esc(v)}" for k, v in S1_TREATMENT_NAMES.items())
     note = ("DV24 ($\\Delta V_{24}$), 24-h intensity change; RI, rapid intensification; ATE, average "
@@ -476,14 +471,12 @@ def build_s2() -> tuple[str, int]:
     lda_2022 = fmt(data[("lda", 2022, "BSS_dev")])
 
     caption = (
-        "CVRI-Ens has the highest BSS$_{\\mathrm{dev}}$ in every one of the five test years and "
-        "the highest CSI in four of them (SHIPS-12 OHCD leads on CSI in 2020 alone), and "
-        "both SHIPS-12 variants stay positively skilled throughout while the uncalibrated "
-        "LR baseline does not. Verification metrics per test year (n = 3,004 rows in total; "
-        "pooled row at the foot of each block) under the shared evaluation protocol: "
-        "identical rows, identical RI label, fixed development climatology "
-        f"(2000--2019 RI rate {dev_txt}), and the operational threshold taken as the "
-        "inner-year F1 optimum for each model."
+        r"\textbf{Annual forecast performance of CVRI-Ens and four statistical reference models.} "
+        "All models use identical test records, RI labels and validation-derived "
+        "F1 thresholds. BSS$_{\\mathrm{dev}}$ uses the fixed 2000--2019 development "
+        f"climatology (RI rate {dev_txt}). The pooled rows cover all 3,004 records. "
+        "POD, probability of detection; POFD, probability of false detection; "
+        "FARatio, false-alarm ratio; CSI, critical success index."
     )
     note = ("BSS$_{\\mathrm{dev}}$, Brier skill score against the fixed development climatology "
             f"(2000--2019 RI rate {dev_txt}), identical for every model and year; POD, "
@@ -544,10 +537,10 @@ def build_s3() -> tuple[str, int]:
           span < 0.03, f"spread={span:.4f}")
 
     caption = (
-        "K6 attains BSS$_{\\mathrm{dev}}$ 0.279, compared with 0.259 for K4 and Top-5, "
-        "while all-22 attains 0.244. Full metric panel for the four ensemble sizes "
-        "evaluated on the same 3,004 test rows under the locked protocol; members enter "
-        "with uniform weights and each ensemble carries its own inner-year F1 threshold."
+        r"\textbf{Ensemble-size sensitivity on the independent test set.} "
+        "K4, Top-5, K6 and all-22 use uniform member weights on the same 3,004 records; "
+        "each ensemble retains its validation-derived F1 threshold. Top-5 is the "
+        "protocol-locked primary ensemble; the other sizes are sensitivity analyses."
     )
     note = ("K, number of members; the K6 arm adds the sixth-ranked inner arm "
             "(ens\\_lbB\\_lpft4\\_sf) to the protocol-locked Top-5, and all-22 pools every "
@@ -710,13 +703,11 @@ def build_s5() -> tuple[str, int]:
 
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
     caption = (
-        "Ranking the 22 arms by their worse inner year selects five arms from "
-        f"{words[len(used)]} of the {words[len(families)]} families, and the resulting "
-        f"uniform-weight ensemble scores a pooled inner BSS of {pooled_sel:.3f}, above the "
-        f"highest single-arm pooled inner BSS ({best_single:.3f}). Inner-year selection table: per-year inner "
-        "BSS for 2018 and 2019, the worst of the two years used as the ranking key, the "
-        "inner-year F1 threshold of each selected member and whether the arm entered the "
-        "production ensemble."
+        r"\textbf{Inner-period ranking of the 22 candidate models.} "
+        "Models are ranked by their worse BSS year in 2018--2019. The five selected "
+        "members form an equal-weight ensemble with pooled inner BSS "
+        f"{pooled_sel:.3f}, compared with {best_single:.3f} for the best individual "
+        "model. Thresholds are validation-derived F1 optima for the selected members."
     )
     # family gate as actually locked in selection.json
     gate = int(sel["selection_rule"]["family_gate"])
@@ -846,12 +837,11 @@ def build_s6() -> tuple[str, int]:
     CAVEATS.extend(lb_round)
 
     caption = (
-        "Ten of the 40 member-by-condition contrasts survive Holm correction and all ten "
-        "fall in three of the five members, while the protocol-locked C2 contrast (graph "
-        "branch removed) reaches Holm significance in LoRA-sf. Full ablation panel: "
-        "delta BSS (M0 minus ablation, positive = the causal prior helps) with "
-        + ABL_CI_LEVEL + r"\% storm-cluster bootstrap intervals and Holm-adjusted p-values, "
-        "for five ensemble members each ablated in eight conditions on the 3,004 test rows."
+        r"\textbf{Member-level causal ablation results.} "
+        r"$\Delta$BSS is the full member (M0) minus each ablation, so positive values "
+        "favor the full model. Five members are evaluated in eight conditions on 3,004 "
+        "records, with " + ABL_CI_LEVEL + r"\% storm-cluster bootstrap intervals and "
+        "Holm adjustment within each member's eight-condition family."
     )
     note = ("Cluster bootstrap over 131 storms, 2,000 resamples, "
             + ABL_CI_LEVEL + r"\% CI; Holm correction within each member's eight-condition "
@@ -905,14 +895,14 @@ def build_s7() -> tuple[str, int]:
           set(S7_EN) == {n for _, n, _ in parsed}, "8/8 mapped to English labels")
 
     body = []
-    for label_text, n, _ in parsed:
+    for label_cn, n, _ in parsed:
         label, use = S7_EN[n]
         cells = [label, count(n), use]
-        if "common panel" in label_text:
+        if "交集" in label_cn or "common panel" in label_cn:  # the two consistent-comparison panels are highlighted in the doc
             cells = [rf"\textbf{{{c}}}" for c in cells]
         body.append(_body_row(cells))
     check("S7", "the two highlighted panels are A (2,178) and B (949)",
-          [n for lbl, n, _ in parsed if "common panel" in lbl] == [2178, 949],
+          [n for lbl, n, _ in parsed if "交集" in lbl or "common panel" in lbl] == [2178, 949],
           "panel A and panel B intersections")
 
     official = next(n for lbl, n, _ in parsed if n == 3004)
@@ -944,7 +934,7 @@ def build_s7() -> tuple[str, int]:
             "comparison (Supplementary Table S8), and 1,149 is the row count of the "
             "published operating point, which is used as an external anchor only.")
     tex = table("S7", caption, r"@{}lrr@{}", ["Sample definition", r"\textit{n}", "Use"],
-                body, note, rel(RESULTS_MD) + " Sec. 5 (sample frames)")
+                body, note, rel(RESULTS_MD) + " Sec. 10 (sample-size census)")
     return tex, len(body)
 
 
@@ -1029,7 +1019,7 @@ def build_s8() -> tuple[str, int]:
                 ["Panel", r"\textit{n}", "RI USA", "RI CMA", "Rate USA",
                  "Rate CMA", "Jaccard", "Agreement"], body, note,
                 rel(COVERAGE_CSV) + "; " + rel(COMPARISON_LOCK) +
-                " (wind_source_decomposition); " + rel(RESULTS_MD) + " Sec. 4")
+                " (wind_source_decomposition); " + rel(RESULTS_MD) + " Sec. 10")
     return tex, len(body)
 
 
@@ -1089,13 +1079,11 @@ def build_s9() -> tuple[str, int]:
           f"[{min(shares):.3f}, {max(shares):.3f}]")
 
     caption = (
-        "Members route different shares of their cross-attention to the causal graph "
-        f"token (causal share {min(shares):.3f} to {max(shares):.3f}; gate mean "
-        f"{min(gates):.3f} to {max(gates):.3f}); only one member's causal share sits above "
-        "the 0.5 no-preference line. Gate decomposition of the five ensemble members "
-        "over the 3,004 test rows: mean fusion gate, head-averaged causal-token attention "
-        "share, its deviation from the two-token no-preference line, the resulting causal "
-        "influence weight, and the RI-minus-non-RI gate contrast."
+        r"\textbf{Fusion-gate and causal-attention decomposition.} "
+        "Values are means over 3,004 test records. Causal share is head-averaged "
+        "attention to the causal token; 0.5 denotes no preference between two context "
+        "tokens. Gate $\times$ share is a descriptive influence weight, and the final "
+        "column is the RI-minus-non-RI gate contrast. These diagnostics do not test mediation."
     )
     note = ("Per-row means over the 3,004 test rows. gate\\_mean is averaged over the 256 "
             "dimensions of the sigmoid gate on the fused environmental and causal attention "
@@ -1136,9 +1124,8 @@ def validate_tex(tex: str) -> list[str]:
 
 
 HEADER = """% ---------------------------------------------------------------------------
-% Supplementary Tables S1-S9 (standalone LaTeX body; \\input it into your own
-% manuscript source -- this repository ships no manuscript).
-% Generated by scripts/05_eval/make_sm_tables.py -- do not edit by hand.
+% Supplementary Tables S1-S9 (this file is \\input by supplementary.tex).
+% Generated by wpac_causal_phase2/scripts/make_sm_tables.py -- do not edit by hand.
 % Requires \\usepackage{booktabs} and \\usepackage{longtable} in the preamble;
 % S1, S2 and S5 are longtables and may break across pages.
 % Every number is read from a frozen artefact; the '% source:' line under each

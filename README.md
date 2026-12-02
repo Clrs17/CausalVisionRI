@@ -1,10 +1,10 @@
 # CausalVisionRI — causal-prior deep learning for 24-h RI warning in the western North Pacific
 
-Source release for the study *"Causal-prior-constrained deep learning for
-rapid-intensification warning of western North Pacific tropical cyclones"* —
-code, the derived data record, and the final artwork.  The paper and
-supplementary material are distributed separately.  See `docs/README.md` for
-the current documentation.
+Source release for the study *"Causal constraints from observations improve
+tropical cyclone rapid intensification forecasts"* — code, the derived data
+record, and the final artwork. The paper and supplementary material are
+distributed separately. See `docs/README.md` for the current documentation and
+`docs/REVISION_1_1.md` for the 1.1.0 update.
 
 The system fuses three input streams — satellite infrared imagery, ERA5
 environmental fields and a causal graph discovered from the observations — with
@@ -39,6 +39,8 @@ from each exhibit to the artefact behind it is in `docs/SM_MAP.md`.
 | **Fig. 5** | `data/analysis/compare/fig_operating_points.*` | operating points vs external schemes | `scripts/07_figures/make_final_comparison_figures.py` | CPU, 20 s |
 | **main table** | `data/analysis/eval/*.json` | CVRI-Ens vs four baselines + bootstrap ΔBSS with Holm | `scripts/05_eval/eval_holdout.py`, `compare_models_consistent.py` | CPU, 5 s |
 | **ablation table** | `data/analysis/eval/M0_*.json` (`paired_bootstrap`) | 40 member×condition contrasts | `scripts/05_eval/eval_holdout.py` + `scripts/05_eval/make_sm_tables.py` | CPU, 2 s |
+| **Fig. 6** | `data/analysis/figures_pub/fig_transition_cases.{pdf,png}` | Surigae (2021), Rai (2021) and Noru (2022): TBB and frozen RI probabilities, with unclipped USA-wind change | `scripts/07_figures/make_transition_case_figure.py` | CPU + local frame store |
+| **Tables S11-S16** | `data/analysis/population_review/`, `data/analysis/sm_stratified.tex` | Frozen phase/geography/year strata, case audits and reference-system detections | `scripts/05_eval/evaluate_frozen_strata.py`, `make_stratified_report.py` | CPU |
 | **Generated Tables S1-S9** | `data/analysis/sm_tables.tex` | ATE panel, per-year, ensemble size, SHIPS-12, 22-arm ranking, ablations, sample census, label control, gate; S10 is handwritten in the SM source | `scripts/05_eval/make_sm_tables.py` | CPU, 2 s |
 | **Supplementary Figs. S1-S6** | `data/analysis/figures_pub/`, `data/analysis/compare/` | selection landscape, member–ensemble gain, PR/ROC, CMA label control, 2020–2021 ablation forest and gate diagnostics | `make_all_figures_pub.py`, `compare_models_consistent.py` | CPU |
 | **RITCF diagnostics** | `data/ritcf_recon/summary_*.md`, `sweep_table*.csv` | reconstruction comparison | `scripts/ritcf_recon/` (see its `README.md`) | GPU to retrain |
@@ -204,13 +206,14 @@ export KMP_DUPLICATE_LIB_OK=TRUE
 
 ## 7. Data record
 
-Two packages in the [Zenodo data record](https://doi.org/10.5281/zenodo.23768442)
+Two packages in the [Zenodo data record](https://doi.org/10.5281/zenodo.23768441)
 accompany this repository and unzip **into this directory**:
 
 | package | contents | size |
 |---|---|---|
 | `record1_core.zip` | panel + manifests + imputation mask + transformers, causal prior bundle, 4 sensitivity variants, 53 frozen test npz + receipt, analysis products, figures, protocol locks, SHIPS-12 tables | see `PACKAGE_record1_core.json` inside the zip |
 | `record2_ritcf_recon.zip` | RITCF sample frame, pair tables, normalisation, dataset manifest, per-run audit trail, operating-point sweeps and summaries | see `PACKAGE_record2_ritcf_recon.json` inside the zip |
+| `record3_revision.zip` | Version 1.1.0 increment: frozen stratified and case analyses, updated architecture and case figures, generated tables and provenance manifests | see `PACKAGE_record3_revision.json` inside the zip |
 
 Each zip carries a record-specific `DATA_MANIFEST_<record>.sha256` file
 (`sha256sum -c` compatible) and a matching `PACKAGE_<record>.json` inventory.  `era5.npy` (1.34 GB) and `sat.npy` (6.32 GB) are

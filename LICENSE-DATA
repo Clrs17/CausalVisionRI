@@ -1,10 +1,10 @@
 Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 Xinrui Li, Yijun Jin, Yifan Dong, Shoujuan Shu
+Copyright (c) 2026 Xinrui Li, Yijun Jin, Yifan Dong, Takeshi Horinouchi, Shoujuan Shu
 
 This license applies to the published data record associated with this release
 (the files under `data/` in the Zenodo deposit, i.e. the contents of
-`record1_core.zip` and `record2_ritcf_recon.zip`), comprising:
+`record1_core.zip`, `record2_ritcf_recon.zip` and `record3_revision.zip`), comprising:
 
   * the processed analysis panel, split/sample manifests and row keys;
   * the imputation mask, the DV24 Yeo-Johnson transformer and the feature

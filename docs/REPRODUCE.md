@@ -24,6 +24,8 @@ unzip /path/to/record1_core.zip
 unzip /path/to/record2_ritcf_recon.zip
 sha256sum -c DATA_MANIFEST_record1_core.sha256
 sha256sum -c DATA_MANIFEST_record2_ritcf_recon.sha256
+unzip /path/to/record3_revision.zip
+sha256sum -c DATA_MANIFEST_record3_revision.sha256
 ```
 
 The packages contain derived quantities only. [DATA_DICT.md](DATA_DICT.md) describes their contents and [KNOWN_ISSUES.md](KNOWN_ISSUES.md) lists the inputs that must be obtained separately for full reproduction.
@@ -63,7 +65,7 @@ n=3004  BSS_dev 0.258973  ROC_AUC 0.899712  PR_AUC 0.517783
 POD 0.680  FARate 0.095  FARatio 0.635  CSI 0.311  threshold 0.225
 ```
 
-With both data packages extracted, the test suite reports **11 passed**. The lock and prediction checks run on CPU and do not train a model.
+With both original data packages extracted, the test suite reports **12 passed**. The lock and prediction checks run on CPU and do not train a model. `record3_revision.zip` adds the stratified and case-analysis products; regenerate their LaTeX tables with `python scripts/05_eval/make_stratified_report.py`. See [REVISION_1_1.md](REVISION_1_1.md) for the full revision protocol.
 
 `make_all_figures_pub.py` uses `table_figA_best_auc.csv` for the CMA label-control panel by default. Keep that setting when checking the shipped figure. `CMP_TABLE_SUFFIX` selects a different comparison table when another analysis is required. [KNOWN_ISSUES.md](KNOWN_ISSUES.md) explains the figure defaults and environment requirements.
 
