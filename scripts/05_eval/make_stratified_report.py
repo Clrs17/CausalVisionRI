@@ -306,7 +306,7 @@ def case_table(geo, raw_wind, predictions, names):
     threshold = float(predictions["threshold"])
     for label, sid, stamp in cases:
         row = lookup.loc[(sid, stamp)]
-        future_wind = raw_wind.get((sid, pd.Timestamp(stamp) + pd.Timedelta(hours=24)), np.nan)
+        future_wind = raw_wind.get((sid, pd.Timestamp(stamp, tz="UTC") + pd.Timedelta(hours=24)), np.nan)
         dv = future_wind - row.USA_WIND
         key = f"{sid}|{stamp.replace(' ', 'T')}:00Z"
         if key in predictions:
